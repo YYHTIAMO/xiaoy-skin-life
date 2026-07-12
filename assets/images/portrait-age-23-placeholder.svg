@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" role="img" aria-labelledby="title description">
+  <title id="title">23岁阶段照片</title>
+  <desc id="description">低饱和灰粉色人物轮廓占位图，不是真实照片</desc>
+  <rect width="640" height="800" fill="#e6ded8"/>
+  <circle cx="320" cy="280" r="126" fill="#bd9f99"/>
+  <path d="M160 690c12-157 68-246 160-246s148 89 160 246" fill="#8d9190"/>
+  <path d="M210 285c1-104 48-158 116-158 81 0 121 66 112 177-41-25-72-62-91-110-33 50-79 80-137 91Z" fill="#68615e"/>
+  <rect x="155" y="684" width="330" height="64" rx="32" fill="#f7f2ec" fill-opacity=".9"/>
+  <text x="320" y="725" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#514b47">23岁阶段照片（占位）</text>
+</svg>

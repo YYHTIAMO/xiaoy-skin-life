@@ -1,0 +1,12 @@
+:root {
+  --paper: #f7f2ec;
+  --rose: #875f5a;
+  --sage: #53695b;
+  --ink: #282522;
+  --white: #fffdf9;
+  --line: #ded4ca;
+  --muted: #6d6761;
+  --max-width: 70rem;
+  --radius: 1.25rem;
+  --shadow: 0 1rem 3rem rgba(40, 37, 34, 0.08);
+}
