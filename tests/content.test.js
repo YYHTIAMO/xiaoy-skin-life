@@ -84,6 +84,30 @@ test('时间轴覆盖23岁开始与三个改善维度', () => {
   }
 });
 
+test('时间轴准确区分考研下巴痘、研一反复和论文刷酸爆发期', () => {
+  const text = JSON.stringify(journeyEntries);
+  assert.match(text, /考研[\s\S]*下巴痘/);
+  assert.match(text, /被录取|研一/);
+  assert.match(text, /写论文|论文写作/);
+  assert.match(text, /刷酸后的爆发期/);
+  assert.doesNotMatch(text, /考研爆痘/);
+});
+
+test('历程页展示七张研一照片和一张论文刷酸爆发期照片', async () => {
+  const html = await read('journey.html');
+  const graduatePaths = Array.from({ length: 7 }, (_, index) =>
+    `assets/images/journey/graduate-year-one-${String(index + 1).padStart(2, '0')}.jpg`
+  );
+  for (const path of graduatePaths) {
+    assert.match(html, new RegExp(path.replaceAll('/', '\\/')));
+    await assert.doesNotReject(() => read(path));
+  }
+  const flarePath = 'assets/images/journey/thesis-acid-flare.jpg';
+  assert.match(html, new RegExp(flarePath.replaceAll('/', '\\/')));
+  assert.match(html, /刷酸后的爆发期/);
+  await assert.doesNotReject(() => read(flarePath));
+});
+
 test('时间轴渲染函数可作为模块接口导入', async () => {
   const { renderJourney } = await import('../assets/js/site.js');
   assert.equal(typeof renderJourney, 'function');
